@@ -6,7 +6,7 @@ const assets = new Map([
   ['catalog-adapter.js', ['js/catalog-adapter.js','text/javascript']],
   ['directory.js', ['js/directory.js','text/javascript']],
   ['directory.css', ['css/directory.css','text/css']],
-  ['drill.png', ['css/drill.png','image/png']],
+  ['Sioux-DR1412-D.png', ['css/Sioux-DR1412-D.png','image/png']],
 ])
 export async function GET(_: Request, {params}: {params: Promise<{asset:string}>}) {
   const item = assets.get((await params).asset)
