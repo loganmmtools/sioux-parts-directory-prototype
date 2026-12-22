@@ -18,7 +18,7 @@
         try {
           const candidate = new URL(links[id], document.baseURI);
           if (['https:', 'http:'].includes(candidate.protocol)) url = candidate.href;
-        } catch { /* Unusable links retain their filename placeholder. */ }
+        } catch { /* Do not navigate when Magento has not provided a valid page URL. */ }
       }
       return {label, model, serial, type, sub, prefix, id, url};
     });
