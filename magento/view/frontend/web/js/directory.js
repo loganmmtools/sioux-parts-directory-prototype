@@ -14,10 +14,31 @@ const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 root.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 let rows;
 try { rows = await adapter.load(config, catalogUrl); } catch { $('[data-total]').textContent = 'Catalog unavailable'; panel.textContent = 'The catalog could not be loaded. Reload to try again.'; return; }
-const types = adapter.counts(rows, 'type'), categories=['Tool type','Tool subtype','Model prefix'],keys=['type','sub','prefix'];
+const types = adapter.counts(rows, 'type'), categories=['Tool Type','Tool SubType','Model Prefix'],keys=['type','sub','prefix'];
 const plural = type => type.endsWith('Wrench') ? type+'es' : type==='Shear' ? 'Shears' : type+'s';
 $('[data-total]').textContent = rows.length.toLocaleString('en-US')+' diagrams';
 const guide=`<h2>Finding your Sioux model number</h2><p class="intro">Look for the identification plate on the body or handle of your tool.</p><figure class="drawing" aria-label="Example Sioux identification plate. Model DR1412, serial D."><div class="plate"><strong>SIOUX</strong><div class="fields"><span>MODEL<b>DR1412</b></span><span>SERIAL<b>D</b></span></div></div><figcaption class="fig">For Illustration Only</figcaption></figure><p class="note"><i>${icon('info')}</i><span>Match the model and serial on your plate. Some models have no serial designation.</span></p>`;
+const helpButton = $('[data-action="help"]'), dialog = $('.model-help');
+dialog.querySelector('.guide-content').innerHTML = guide;
+let scrollBeforeHelp;
+helpButton.addEventListener('click', () => {
+  if (dialog.open) return;
+  scrollBeforeHelp = [window.scrollX, window.scrollY];
+  dialog.showModal();
+  dialog.scrollTop = 0;
+});
+dialog.querySelector('.close-help').addEventListener('click', () => dialog.close());
+function onBackdrop(event) {
+  const r = dialog.getBoundingClientRect();
+  return event.target === dialog && (event.clientX < r.left || event.clientX >= r.right || event.clientY < r.top || event.clientY >= r.bottom);
+}
+let pressedBackdrop = false;
+dialog.addEventListener('pointerdown', event => { pressedBackdrop = onBackdrop(event); });
+dialog.addEventListener('click', event => { if (pressedBackdrop && onBackdrop(event)) dialog.close(); pressedBackdrop = false; });
+dialog.addEventListener('close', () => {
+  helpButton.focus({preventScroll:true});
+  window.scrollTo({left:scrollBeforeHelp[0], top:scrollBeforeHelp[1], behavior:'instant'});
+});
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let open=null,more=false,allTypes=false;const state=()=>new URLSearchParams(location.search);
 function saveView(){history.replaceState({...history.state,siouxView:{open,more,allTypes,y:window.scrollY}},'')}
@@ -33,6 +54,6 @@ $('.area-label').textContent=t||q?'MATCHING DIAGRAMS':'MODEL IDENTIFICATION GUID
 if(t||q)panel.innerHTML=`<h2>Select your model</h2><p class="intro">${found.length} ${found.length===1?'diagram':'diagrams'} · ${q?'Search: '+esc(q):choices.filter(Boolean).map(esc).join(' / ')}</p>`+(found.length?(more?found:found.slice(0,12)).map(r=>`<${r.url?'a href="'+esc(r.url)+'"':'span aria-disabled="true"'} class="result"><span><strong>${esc(r.model)}</strong><small>${esc(r.sub)}</small></span>${r.serial?`<span class="serial">${esc(r.serial)}</span>`:'<span class="serial" hidden></span>'}${r.url?`<i>${icon('right')}</i>`:'<small>Page link pending</small>'}</${r.url?'a':'span'}>`).join(''):'<div class="empty"><b>No diagrams found.</b><p>Try another model number or browse by tool type.</p></div>')+(found.length>12?`<button class="mini" data-action="more">${more?'Show fewer':'Show all models'}</button>`:'');else panel.innerHTML=guide;
 }
 function focusPanel(){panel.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})}
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=state();if(b.dataset.step!==undefined){open=b.getAttribute('aria-expanded')==='true'?-1:Number(b.dataset.step);render();menu.querySelector(`[data-step="${b.dataset.step}"]`).focus();return}if(b.dataset.key!==undefined){const i=+b.dataset.key;keys.slice(i).forEach(k=>p.delete(k));p.delete('q');p.set(keys[i],b.dataset.val);go(p);menu.querySelector(`[data-step="${Math.min(2,i+1)}"]`).focus({preventScroll:true});return}switch(b.dataset.action){case 'clear':go(new URLSearchParams());input.focus();break;case 'help':go(new URLSearchParams());focusPanel();break;case 'more':more=!more;render();break;case 'types':allTypes=!allTypes;render();break}});
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=state();if(b.dataset.step!==undefined){open=b.getAttribute('aria-expanded')==='true'?-1:Number(b.dataset.step);render();menu.querySelector(`[data-step="${b.dataset.step}"]`).focus();return}if(b.dataset.key!==undefined){const i=+b.dataset.key;keys.slice(i).forEach(k=>p.delete(k));p.delete('q');p.set(keys[i],b.dataset.val);go(p);menu.querySelector(`[data-step="${Math.min(2,i+1)}"]`).focus({preventScroll:true});return}switch(b.dataset.action){case 'clear':go(new URLSearchParams());input.focus();break;case 'more':more=!more;render();break;case 'types':allTypes=!allTypes;render();break}});
 $('form').addEventListener('submit',e=>{e.preventDefault();const val=input.value.trim();go(new URLSearchParams(val?{q:val}:{}));if(val)focusPanel();else input.focus()});root.addEventListener('click',e=>{if(e.target.closest('a.result'))saveView()});window.addEventListener('popstate',restoreView);restoreView();root.dataset.ready='true';
 });
