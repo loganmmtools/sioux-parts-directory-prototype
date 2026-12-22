@@ -20,13 +20,16 @@ $('[data-total]').textContent = rows.length.toLocaleString('en-US')+' diagrams';
 const guide=`<h2>Finding your Sioux model number</h2><p class="intro">Look for the identification plate on the body or handle of your tool.</p><figure class="drawing" aria-label="Example Sioux identification plate. Model DR1412, serial D."><div class="plate"><strong>SIOUX</strong><div class="fields"><span>MODEL<b>DR1412</b></span><span>SERIAL<b>D</b></span></div></div><figcaption class="fig">For Illustration Only</figcaption></figure><p class="note"><i>${icon('info')}</i><span>Match the model and serial on your plate. Some models have no serial designation.</span></p>`;
 const helpButton = $('[data-action="help"]'), dialog = $('.model-help');
 dialog.querySelector('.guide-content').innerHTML = guide;
-let scrollBeforeHelp;
-helpButton.addEventListener('click', () => {
+let scrollBeforeHelp, guideOpener;
+function openGuide(event) {
   if (dialog.open) return;
+  guideOpener = event.currentTarget;
   scrollBeforeHelp = [window.scrollX, window.scrollY];
   dialog.showModal();
   dialog.scrollTop = 0;
-});
+}
+helpButton.addEventListener('click', openGuide);
+$('.faq [data-guide]').addEventListener('click', openGuide);
 dialog.querySelector('.close-help').addEventListener('click', () => dialog.close());
 function onBackdrop(event) {
   const r = dialog.getBoundingClientRect();
@@ -36,7 +39,7 @@ let pressedBackdrop = false;
 dialog.addEventListener('pointerdown', event => { pressedBackdrop = onBackdrop(event); });
 dialog.addEventListener('click', event => { if (pressedBackdrop && onBackdrop(event)) dialog.close(); pressedBackdrop = false; });
 dialog.addEventListener('close', () => {
-  helpButton.focus({preventScroll:true});
+  guideOpener.focus({preventScroll:true});
   window.scrollTo({left:scrollBeforeHelp[0], top:scrollBeforeHelp[1], behavior:'instant'});
 });
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
