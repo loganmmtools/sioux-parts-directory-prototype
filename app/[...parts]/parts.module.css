@@ -1,0 +1,1 @@
+.page{display:flex;flex-direction:column}.page main{flex:1}.page a{color:inherit}.page header a{text-decoration:none}.crumb{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem;padding:18px 0;font-size:14px}.title{padding:36px 0}.page [data-diagram-reference] p{color:var(--muted)}
