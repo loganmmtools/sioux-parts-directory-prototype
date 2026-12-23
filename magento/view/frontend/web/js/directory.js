@@ -14,7 +14,7 @@ const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 root.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 let rows;
 try { rows = await adapter.load(config, catalogUrl); } catch { $('[data-total]').textContent = 'Catalog unavailable'; panel.textContent = 'The catalog could not be loaded. Reload to try again.'; return; }
-const types = adapter.counts(rows, 'type'), categories=['Tool Type','Tool SubType','Model Prefix'],keys=['type','sub','prefix'];
+const types = adapter.counts(rows, 'type'), categories=['Tool Type','Tool Subtype','Model Prefix'],keys=['type','sub','prefix'];
 const plural = type => type.endsWith('Wrench') ? type+'es' : type==='Shear' ? 'Shears' : type+'s';
 $('[data-total]').textContent = rows.length.toLocaleString('en-US')+' diagrams';
 const guide=`<h2>Finding your Sioux model number</h2><p class="intro">Look for the identification plate on the body or handle of your tool.</p><figure class="drawing" aria-label="Example Sioux identification plate. Model DR1412, serial D."><div class="plate"><strong>SIOUX</strong><div class="fields"><span>MODEL<b>DR1412</b></span><span>SERIAL<b>D</b></span></div></div><figcaption class="fig">For Illustration Only</figcaption></figure><p class="note"><i>${icon('info')}</i><span>Match the model and serial on your plate. Some models have no serial designation.</span></p>`;
@@ -44,19 +44,120 @@ dialog.addEventListener('close', () => {
 });
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let open=null,more=false,allTypes=false;const state=()=>new URLSearchParams(location.search);
-function saveView(){history.replaceState({...history.state,siouxView:{open,more,allTypes,y:window.scrollY}},'')}
-function restoreView(){const saved=history.state?.siouxView;open=saved?.open??null;more=saved?.more??false;allTypes=saved?.allTypes??false;render();if(saved)requestAnimationFrame(()=>window.scrollTo(0,saved.y))}
+function saveView(){history.replaceState({...history.state,siouxView:{beforeSearch,open,more,allTypes,y:window.scrollY}},'')}
+function restoreView(){const saved=history.state?.siouxView;beforeSearch=saved?.beforeSearch;open=saved?.open??null;more=saved?.more??false;allTypes=saved?.allTypes??false;render();if(saved)requestAnimationFrame(()=>window.scrollTo(0,saved.y))}
 function go(params){const u=new URL(location.href);for(const key of [...keys,'q'])u.searchParams.delete(key);params.forEach((v,k)=>{if([...keys,'q'].includes(k))u.searchParams.set(k,v)});if(u.href!==location.href){saveView();history.pushState(null,'',u)}open=null;more=false;render()}
-function render(){const p=state(),t=types.find(([v])=>v===p.get('type'))?.[0]||'',sub=rows.find(r=>r.type===t&&r.sub===p.get('sub'))?.sub||'',pre=rows.find(r=>r.type===t&&r.sub===sub&&r.prefix===p.get('prefix'))?.prefix||'',q=(p.get('q')||'').slice(0,100),choices=[t,sub,pre];input.value=q;
-const inType=rows.filter(r=>r.type===t);
-const options=[types,adapter.counts(inType,'sub'),adapter.counts(inType.filter(r=>r.sub===sub),'prefix')];
-const active=open??(!t?0:!sub?1:!pre?2:-1);
-menu.innerHTML=categories.map((name,i)=>{const disabled=i>0&&!choices[i-1],on=i===active&&!disabled,list=options[i],visible=i===0&&!allTypes?list.slice(0,10):list;return `<section><button class="step" data-step="${i}" ${disabled?'disabled':''} aria-expanded="${on}"><span class="num">${i+1}</span>${name} ${choices[i]?`<small>${esc(i===0?plural(choices[i]):choices[i])}</small>`:''}<i>${icon(on?'up':'down')}</i></button>${on?`<div class="opts">${visible.map(([v,n])=>`<button class="option" data-key="${i}" data-val="${esc(v)}">${esc(i===0?plural(v):v)}<small>${n}</small><i>${icon('right')}</i></button>`).join('')||'<p class="minor">No options available.</p>'}${i===0&&list.length>10?`<button class="mini" data-action="types">${allTypes?'Show fewer':'Show all tool types'}</button>`:''}</div>`:''}</section>`}).join('')+(t||q?'<button class="clear" data-action="clear">Clear selection</button>':'');
-const found=rows.filter(r=>(!t||r.type===t)&&(!sub||r.sub===sub)&&(!pre||r.prefix===pre)&&(!q||[r.label,r.model+' '+r.serial,plural(r.type),r.sub,r.prefix,r.id].join(' ').toLowerCase().includes(q.toLowerCase())));
-$('.area-label').textContent=t||q?'MATCHING DIAGRAMS':'MODEL IDENTIFICATION GUIDE';
-if(t||q)panel.innerHTML=`<h2>Select your model</h2><p class="intro">${found.length} ${found.length===1?'diagram':'diagrams'} · ${q?'Search: '+esc(q):choices.filter(Boolean).map(esc).join(' / ')}</p>`+(found.length?(more?found:found.slice(0,12)).map(r=>`<${r.url?'a href="'+esc(r.url)+'"':'span aria-disabled="true"'} class="result"><span><strong>${esc(r.model)}</strong><small>${esc(r.sub)}</small></span>${r.serial?`<span class="serial">${esc(r.serial)}</span>`:'<span class="serial" hidden></span>'}${r.url?`<i>${icon('right')}</i>`:'<small>Page link pending</small>'}</${r.url?'a':'span'}>`).join(''):'<div class="empty"><b>No diagrams found.</b><p>Try another model number or browse by tool type.</p></div>')+(found.length>12?`<button class="mini" data-action="more">${more?'Show fewer':'Show all models'}</button>`:'');else panel.innerHTML=guide;
+
+// Search only the directory snapshot. Preserve full model suffixes and serial ranges.
+const normalize = text => text.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const models = new Set(rows.map(r=>normalize(r.model)));
+function searchGroups(query) {
+  const term=query.replace(/^sioux\s+/i,'').trim();
+  if(!term) return [];
+  const explicit=term.match(/^(.+?)\s+serial\s*[:#-]?\s*(.+)$/i);
+  const short=!models.has(normalize(term)) && term.match(/^(.+?)\s+([a-z])$/i);
+  const pair=explicit || (short && models.has(normalize(short[1])) ? short : null);
+  const key=normalize(pair ? pair[1] : term);
+  if(!key) return [];
+  const match=r=>normalize(r.model)===key;
+  const exact=rows.filter(match);
+  if(pair) {
+    const serial=normalize(pair[2]);
+    const selected=exact.filter(r=>r.serial && normalize(r.serial.replace(/^Serial\s+/i,''))===serial);
+    return selected.length ? [['Exact match',selected]] : [];
+  }
+  const related=rows.filter(r=>!match(r) && normalize(r.model).includes(key));
+  if(exact.length) return [['Exact model matches',exact],['Related models',related]].filter(([,items])=>items.length);
+  const matches=rows.filter(r=>normalize(r.model).includes(key) ||
+    [r.label,r.type,plural(r.type),r.sub,r.prefix,r.id].some(str=>str.toLowerCase().includes(term.toLowerCase())));
+  return [['',matches]];
 }
-function focusPanel(){panel.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})}
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=state();if(b.dataset.step!==undefined){open=b.getAttribute('aria-expanded')==='true'?-1:Number(b.dataset.step);render();menu.querySelector(`[data-step="${b.dataset.step}"]`).focus();return}if(b.dataset.key!==undefined){const i=+b.dataset.key;keys.slice(i).forEach(k=>p.delete(k));p.delete('q');p.set(keys[i],b.dataset.val);go(p);menu.querySelector(`[data-step="${Math.min(2,i+1)}"]`).focus({preventScroll:true});return}switch(b.dataset.action){case 'clear':go(new URLSearchParams());input.focus();break;case 'more':more=!more;render();break;case 'types':allTypes=!allTypes;render();break}});
-$('form').addEventListener('submit',e=>{e.preventDefault();const val=input.value.trim();go(new URLSearchParams(val?{q:val}:{}));if(val)focusPanel();else input.focus()});root.addEventListener('click',e=>{if(e.target.closest('a.result'))saveView()});window.addEventListener('popstate',restoreView);restoreView();root.dataset.ready='true';
+let beforeSearch;
+panel.removeAttribute('aria-live');
+const status=document.createElement('span');
+status.className='directory-status';
+status.setAttribute('role','status');
+panel.before(status);
+function result(r) {
+  return `<${r.url?'a href="'+esc(r.url)+'"':'span aria-disabled="true"'} class="result"><span><strong>${esc(r.model)}</strong><small>${esc(r.sub)}</small></span>${r.serial?`<span class="serial">${esc(r.serial)}</span>`:'<span class="serial" hidden></span>'}${r.url?`<i>${icon('right')}</i>`:'<small>Page link pending</small>'}</${r.url?'a':'span'}>`;
+}
+function render(){
+  const p=state(),q=(p.get('q')||'').trim().slice(0,100);
+  const t=q?'':types.find(([v])=>v===p.get('type'))?.[0]||'';
+  const inType=rows.filter(r=>r.type===t);
+  const pick=(opts,key)=>opts.length===1?opts[0][0]:opts.find(([v])=>v===p.get(key))?.[0]||'';
+  const subs=adapter.counts(inType,'sub'),sub=pick(subs,'sub');
+  const prefixes=adapter.counts(inType.filter(r=>r.sub===sub),'prefix'),pre=pick(prefixes,'prefix');
+  const options=[types,subs,prefixes],choices=[t,sub,pre];
+  input.value=q;
+  const active=open??(q&&window.matchMedia('(max-width:640px)').matches?-1:!t?0:!sub?1:!pre?2:-1);
+  menu.innerHTML=categories.map((name,i)=>{
+    const disabled=i>0&&!choices[i-1],on=i===active&&!disabled,list=options[i];
+    const visible=i===0&&!allTypes?list.slice(0,10):list;
+    const label=i===0?plural(choices[i]):choices[i];
+    const value=choices[i]?esc(label):i===2?'Optional':'';
+    const items=visible.map(([v,n])=>`<button class="option" data-key="${i}" data-val="${esc(v)}">${esc(i===0?plural(v):v)}<small>${n}<span class="directory-status"> diagrams</span></small><i>${icon('right')}</i></button>`).join('');
+    const resetPrefix=i===2&&pre&&list.length>1?'<button class="mini" data-action="prefix-reset">All prefixes</button>':'';
+    const toggle=i===0&&list.length>10?`<button class="mini" data-action="types">${allTypes?'Show fewer':'Show all tool types'}</button>`:'';
+    return `<section><button class="step" data-step="${i}" ${disabled?'disabled':''} aria-expanded="${on}"><span class="num" aria-hidden="true">${i+1}</span><span>${name}</span>${value?'<small>'+value+'</small>':''}<i>${icon(on?'up':'down')}</i></button>${on?'<div class="opts">'+resetPrefix+items+toggle+'</div>':''}</section>`;
+  }).join('')+(t||q?'<button class="clear" data-action="clear">'+(q?'Clear search':'Clear selection')+'</button>':'');
+  $('.area-label').textContent=t||q?'MATCHING DIAGRAMS':'MODEL IDENTIFICATION GUIDE';
+  if(!t&&!q){panel.innerHTML=guide; status.textContent='';return}
+  const groups=q?searchGroups(q):[['',inType.filter(r=>(!sub||r.sub===sub)&&(!pre||r.prefix===pre))]];
+  const total=groups.reduce((sum,[,items])=>sum+items.length,0);
+  let remaining=more?total:12;
+  const content=groups.map(([name,items])=>{
+    const shown=items.slice(0,remaining);remaining-=shown.length;
+    return shown.length? (name?'<h3 class="match-group">'+name+'</h3>':'')+shown.map(result).join(''):'';
+  }).join('');
+  const summary=total+' '+(total===1?'diagram':'diagrams')+' · '+(q?'Search: '+q:[...new Set(choices.filter(Boolean))].join(' / '));
+  status.textContent=summary;
+  panel.innerHTML='<h2>Select your model</h2><p class="intro">'+esc(summary)+'</p>'+
+    (content||'<div class="empty"><b>No matching diagrams found.</b><p>Check the model and serial, or try the model number alone.</p></div>')+
+    (total>12?'<button class="mini" data-action="more">'+(more?'Show fewer':'Show all models')+'</button>':'');
+}
+function focusPanel(){
+  panel.focus({preventScroll:true});
+  panel.scrollIntoView({block:window.matchMedia('(max-width:640px)').matches?'start':'nearest'});
+}
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const p=state();
+  if(b.dataset.step!==undefined){
+    open=b.getAttribute('aria-expanded')==='true'?-1:Number(b.dataset.step);
+    render();menu.querySelector('[data-step="'+b.dataset.step+'"]').focus();return;
+  }
+  if(b.dataset.key!==undefined){
+    const i=+b.dataset.key;
+    keys.slice(i).forEach(k=>p.delete(k));p.delete('q');
+    if(i===2&&!p.has('sub'))p.set('sub',rows.find(r=>r.type===p.get('type')).sub);
+    p.set(keys[i],b.dataset.val);go(p);
+    const next=menu.querySelector('[aria-expanded="true"]');
+    if(next)next.focus({preventScroll:true});else focusPanel();
+    return;
+  }
+  switch(b.dataset.action){
+    case 'clear': {
+      const prior=p.has('q')&&beforeSearch;
+      go(new URLSearchParams(prior?.params||''));
+      if(prior){open=prior.open;more=prior.more;allTypes=prior.allTypes;render()}
+      beforeSearch=null;input.focus();break;
+    }
+    case 'prefix-reset':p.delete('prefix');go(p);open=-1;render();focusPanel();break;
+    case 'more':
+      more=!more;render();
+      if(more)panel.querySelectorAll('.result')[12]?.focus();else focusPanel();
+      break;
+    case 'types':
+      allTypes=!allTypes;render();menu.querySelector('[data-action="types"]').focus();break;
+  }
+});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const val=input.value.trim();
+  if(!val){if(state().has('q'))menu.querySelector('[data-action="clear"]')?.click();input.focus();return}
+  if(!state().has('q'))beforeSearch={params:location.search,open,more,allTypes};
+  go(new URLSearchParams({q:val}));focusPanel();
+});
+root.addEventListener('click',e=>{if(e.target.closest('a.result'))saveView()});window.addEventListener('popstate',restoreView);restoreView();root.dataset.ready='true';
 });

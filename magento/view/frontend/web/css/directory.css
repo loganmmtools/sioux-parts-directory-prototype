@@ -7,3 +7,16 @@ html:has(.sioux .model-help:modal),body:has(.sioux .model-help:modal){overflow:h
 .sioux .panel,.sioux .option,.sioux .step{overflow-wrap:anywhere}.sioux .result i:last-child{margin-left:auto}.sioux .result .serial:not([hidden])+i{margin-left:0}
 @media(max-width:800px){.sioux .hero-inner{grid-template-columns:minmax(0,5fr) minmax(0,2fr)}.sioux .workspace{grid-template-columns:32% minmax(0,1fr);gap:16px}.sioux .wrap{width:calc(100% - 32px)}}
 @media(max-width:640px){.sioux .head-inner{height:61px}.sioux .brand{gap:8px}.sioux .brand b{font-size:30px}.sioux .brand strong{width:50px;padding-left:8px;font-size:11px;line-height:1.15}.sioux .help{font-size:12px;gap:5px}.sioux .help svg{width:15px}.sioux .hero-inner{padding:25px 0 8px;grid-template-columns:1fr auto;gap:0}.sioux .hero-copy{display:contents}.sioux .hero-copy>:not(.total){grid-column:1/-1}.sioux .drill{width:clamp(102px,34vw,155px);grid-row:4;grid-column:2}.sioux .hero-copy .total{margin-top:0}.sioux h1{max-width:80%;font-size:40px}.sioux .hero p{max-width:93%;font-size:14px}.sioux .search-band{padding:8px 0 4px}.sioux form{gap:6px}.sioux form label{gap:6px;padding:0 10px}.sioux form input{font-size:16px}.sioux form button{padding:0 13px;font-size:14px;gap:6px}.sioux form button svg{width:16px}.sioux .trust-inner{padding:10px 0}.sioux .trust span{flex-direction:column;text-align:center;font-size:11px;line-height:1.3;gap:4px;padding:0 4px}.sioux .trust svg{width:18px;height:18px}.sioux .workspace{display:flex;flex-direction:column;gap:22px}.sioux .workspace>*{width:100%}.sioux .content{padding-block:22px}.sioux .panel{padding:18px}.sioux h2{font-size:23px}.sioux .faq{margin-top:22px}.sioux footer .wrap{flex-direction:column}.sioux .section-label{font-size:10px}.sioux .result{gap:7px}}
+
+.sioux .menu .step .num{background:var(--gold);color:var(--navy);border-radius:50%;flex:0 0 24px;height:24px;font-size:14px}
+.sioux .step>span:nth-child(2){flex-shrink:0}
+.sioux .step small{margin-left:auto;text-align:right;color:var(--muted);line-height:1.3}
+.sioux .step small+i{margin-left:0}
+.sioux .option{min-height:44px}
+.sioux .option small{font-variant-numeric:tabular-nums}
+.sioux .match-group{margin:22px 0 8px;font-size:16px}
+.sioux .directory-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:390px){.sioux .step{padding-inline:12px;gap:7px;font-size:15px}}
+.sioux .step{display:grid;grid-template-columns:24px max-content minmax(0,1fr) 18px}
+.sioux .step i{grid-column:4}
+@media(min-width:641px) and (max-width:1000px), (max-width:350px){.sioux .step small{grid-row:2;grid-column:2/5;margin-left:0;text-align:left}.sioux .step i{grid-row:1}}
