@@ -52,25 +52,28 @@ function go(params){const u=new URL(location.href);for(const key of [...keys,'q'
 const normalize = text => text.toUpperCase().replace(/[^A-Z0-9]/g,'');
 const models = new Set(rows.map(r=>normalize(r.model)));
 function searchGroups(query) {
-  const term=query.replace(/^sioux\s+/i,'').trim();
-  if(!term) return [];
+  const term=query.trim().replace(/^sioux(?:\s+|$)/i,'').trim();
   const explicit=term.match(/^(.+?)\s+serial\s*[:#-]?\s*(.+)$/i);
-  const short=!models.has(normalize(term)) && term.match(/^(.+?)\s+([a-z])$/i);
-  const pair=explicit || (short && models.has(normalize(short[1])) ? short : null);
-  const key=normalize(pair ? pair[1] : term);
-  if(!key) return [];
-  const match=r=>normalize(r.model)===key;
-  const exact=rows.filter(match);
-  if(pair) {
-    const serial=normalize(pair[2]);
-    const selected=exact.filter(r=>r.serial && normalize(r.serial.replace(/^Serial\s+/i,''))===serial);
-    return selected.length ? [['Exact match',selected]] : [];
+  const key=normalize(explicit ? explicit[1] : term);
+  if(key.length<2) return [];
+  // A separated suffix can also be part of a real model, e.g. 1971HP B.
+  const suffix=!explicit && term.match(/^(.+?)[\s-]+([a-z]|[a-z]\d+|\d{4,})$/i);
+  const base=!(models.has(key) && /-\w+$/.test(term)) && suffix && models.has(normalize(suffix[1])) ? normalize(suffix[1]) : '';
+  const serial=normalize(explicit ? explicit[2] : base ? suffix[2] : '');
+  const preferred=[],same=[],partial=[],category=[];
+  for(const r of rows){
+    const code=normalize(r.model);
+    if(code===key || code===base){
+      const designation=normalize(r.serial.replace(/^Serial\s+/i,''));
+      if(serial && code===(base||key) && (designation===serial || designation===serial+'ANDUP')) preferred.push(r);
+      else same.push(r);
+    } else if(!explicit && !base){
+      if(code.startsWith(key) || (key.length>=4 && code.includes(key))) partial.push(r);
+      else if(key.length>=4 && [r.type,plural(r.type),r.sub,plural(r.sub)].some(v=>normalize(v).includes(key))) category.push(r);
+    }
   }
-  const related=rows.filter(r=>!match(r) && normalize(r.model).includes(key));
-  if(exact.length) return [['Exact model matches',exact],['Related models',related]].filter(([,items])=>items.length);
-  const matches=rows.filter(r=>normalize(r.model).includes(key) ||
-    [r.label,r.type,plural(r.type),r.sub,r.prefix,r.id].some(str=>str.toLowerCase().includes(term.toLowerCase())));
-  return [['',matches]];
+  const results=preferred.concat(same,partial,category);
+  return results.length ? [['',results]] : [];
 }
 let beforeSearch;
 panel.removeAttribute('aria-live');
