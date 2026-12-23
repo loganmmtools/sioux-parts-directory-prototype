@@ -1,0 +1,92 @@
+reference,request_path,directory_id,directory_title,tool_type,tool_subtype
+#sioux-clinch-nut-tool-parts,tool-parts/sioux-parts/sioux-clinch-nut-tool-parts,,Sioux Clinch Nut Tool Parts,Clinch Nut Tool,
+#sioux-clinch-nut-tool-parts/pistol-clinch-nut-tool,tool-parts/sioux-parts/sioux-clinch-nut-tool-parts/sioux-pistol-clinch-nut-tool-parts,,Sioux Pistol Clinch Nut Tool Parts,Clinch Nut Tool,Pistol Clinch Nut Tool
+#sioux-clinch-nut-tool-parts/straight-clinch-nut-tool,tool-parts/sioux-parts/sioux-clinch-nut-tool-parts/sioux-straight-clinch-nut-tool-parts,,Sioux Straight Clinch Nut Tool Parts,Clinch Nut Tool,Straight Clinch Nut Tool
+#sioux-cut-off-tool-parts,tool-parts/sioux-parts/sioux-cut-off-tool-parts,,Sioux Cut-Off Tool Parts,Cut-Off Tool,
+#sioux-cut-off-tool-parts/angle-cut-off-tool,tool-parts/sioux-parts/sioux-cut-off-tool-parts/sioux-angle-cut-off-tool-parts,,Sioux Angle Cut-Off Tool Parts,Cut-Off Tool,Angle Cut-Off Tool
+#sioux-cut-off-tool-parts/extended-angle-cut-off-tool,tool-parts/sioux-parts/sioux-cut-off-tool-parts/sioux-extended-angle-cut-off-tool-parts,,Sioux Extended Angle Cut-Off Tool Parts,Cut-Off Tool,Extended Angle Cut-Off Tool
+#sioux-cut-off-tool-parts/straight-cut-off-tool,tool-parts/sioux-parts/sioux-cut-off-tool-parts/sioux-straight-cut-off-tool-parts,,Sioux Straight Cut-Off Tool Parts,Cut-Off Tool,Straight Cut-Off Tool
+#sioux-drill-parts,tool-parts/sioux-parts/sioux-drill-parts,,Sioux Drill Parts,Drill,
+#sioux-drill-parts/360-angle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-360-degree-angle-drill-parts,,Sioux 360° Angle Drill Parts,Drill,360° Angle Drill
+#sioux-drill-parts/45-angle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-45-degree-angle-drill-parts,,Sioux 45° Angle Drill Parts,Drill,45° Angle Drill
+#sioux-drill-parts/45-miniature-angle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-45-degree-miniature-angle-drill-parts,,Sioux 45° Miniature Angle Drill Parts,Drill,45° Miniature Angle Drill
+#sioux-drill-parts/90-miniature-angle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-90-degree-miniature-angle-drill-parts,,Sioux 90° Miniature Angle Drill Parts,Drill,90° Miniature Angle Drill
+#sioux-drill-parts/compact-right-angle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-compact-right-angle-drill-parts,,Sioux Compact Right Angle Drill Parts,Drill,Compact Right Angle Drill
+#sioux-drill-parts/d-handle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-d-handle-drill-parts,,Sioux D-Handle Drill Parts,Drill,D-Handle Drill
+#sioux-drill-parts/heavy-duty-right-angle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-heavy-duty-right-angle-drill-parts,,Sioux Heavy-Duty Right Angle Drill Parts,Drill,Heavy-Duty Right Angle Drill
+#sioux-drill-parts/pistol-grip-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-pistol-grip-drill-parts,,Sioux Pistol Grip Drill Parts,Drill,Pistol Grip Drill
+#sioux-drill-parts/right-angle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-right-angle-drill-parts,,Sioux Right Angle Drill Parts,Drill,Right Angle Drill
+#sioux-drill-parts/standard-right-angle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-standard-right-angle-drill-parts,,Sioux Standard Right Angle Drill Parts,Drill,Standard Right Angle Drill
+#sioux-drill-parts/straight-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-straight-drill-parts,,Sioux Straight Drill Parts,Drill,Straight Drill
+#sioux-drill-parts/t-handle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-t-handle-drill-parts,,Sioux T-Handle Drill Parts,Drill,T-Handle Drill
+#sioux-drill-parts/z-handle-drill,tool-parts/sioux-parts/sioux-drill-parts/sioux-z-handle-drill-parts,,Sioux Z-Handle Drill Parts,Drill,Z-Handle Drill
+#sioux-grinder-parts,tool-parts/sioux-parts/sioux-grinder-parts,,Sioux Grinder Parts,Grinder,
+#sioux-grinder-parts/angle-die-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-angle-die-grinder-parts,,Sioux Angle Die Grinder Parts,Grinder,Angle Die Grinder
+#sioux-grinder-parts/die-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-die-grinder-parts,,Sioux Die Grinder Parts,Grinder,Die Grinder
+#sioux-grinder-parts/extended-angle-die-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-extended-angle-die-grinder-parts,,Sioux Extended Angle Die Grinder Parts,Grinder,Extended Angle Die Grinder
+#sioux-grinder-parts/extended-cone-wheel-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-extended-cone-wheel-grinder-parts,,Sioux Extended Cone Wheel Grinder Parts,Grinder,Extended Cone Wheel Grinder
+#sioux-grinder-parts/extended-die-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-extended-die-grinder-parts,,Sioux Extended Die Grinder Parts,Grinder,Extended Die Grinder
+#sioux-grinder-parts/high-speed-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-high-speed-grinder-parts,,Sioux High-Speed Grinder Parts,Grinder,High-Speed Grinder
+#sioux-grinder-parts/horizontal-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-horizontal-grinder-parts,,Sioux Horizontal Grinder Parts,Grinder,Horizontal Grinder
+#sioux-grinder-parts/pencil-die-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-pencil-die-grinder-parts,,Sioux Pencil Die Grinder Parts,Grinder,Pencil Die Grinder
+#sioux-grinder-parts/pistol-die-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-pistol-die-grinder-parts,,Sioux Pistol Die Grinder Parts,Grinder,Pistol Die Grinder
+#sioux-grinder-parts/right-angle-wheel-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-right-angle-wheel-grinder-parts,,Sioux Right Angle Wheel Grinder Parts,Grinder,Right Angle Wheel Grinder
+#sioux-grinder-parts/straight-die-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-straight-die-grinder-parts,,Sioux Straight Die Grinder Parts,Grinder,Straight Die Grinder
+#sioux-grinder-parts/vertical-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-vertical-grinder-parts,,Sioux Vertical Grinder Parts,Grinder,Vertical Grinder
+#sioux-grinder-parts/wheel-grinder,tool-parts/sioux-parts/sioux-grinder-parts/sioux-wheel-grinder-parts,,Sioux Wheel Grinder Parts,Grinder,Wheel Grinder
+#sioux-hammer-parts,tool-parts/sioux-parts/sioux-hammer-parts,,Sioux Hammer Parts,Hammer,
+#sioux-hammer-parts/air-hammer,tool-parts/sioux-parts/sioux-hammer-parts/sioux-air-hammer-parts,,Sioux Air Hammer Parts,Hammer,Air Hammer
+#sioux-hammer-parts/four-bolt-chipping-hammer,tool-parts/sioux-parts/sioux-hammer-parts/sioux-four-bolt-chipping-hammer-parts,,Sioux Four-Bolt Chipping Hammer Parts,Hammer,Four-Bolt Chipping Hammer
+#sioux-hammer-parts/rivet-hammer,tool-parts/sioux-parts/sioux-hammer-parts/sioux-rivet-hammer-parts,,Sioux Rivet Hammer Parts,Hammer,Rivet Hammer
+#sioux-impact-driver-parts,tool-parts/sioux-parts/sioux-impact-driver-parts,,Sioux Impact Driver Parts,Impact Driver,
+#sioux-impact-wrench-parts,tool-parts/sioux-parts/sioux-impact-wrench-parts,,Sioux Impact Wrench Parts,Impact Wrench,
+#sioux-impact-wrench-parts/d-handle-impact-wrench,tool-parts/sioux-parts/sioux-impact-wrench-parts/sioux-d-handle-impact-wrench-parts,,Sioux D-Handle Impact Wrench Parts,Impact Wrench,D-Handle Impact Wrench
+#sioux-impact-wrench-parts/pistol-grip-impact-wrench,tool-parts/sioux-parts/sioux-impact-wrench-parts/sioux-pistol-grip-impact-wrench-parts,,Sioux Pistol Grip Impact Wrench Parts,Impact Wrench,Pistol Grip Impact Wrench
+#sioux-material-removal-tool-parts,tool-parts/sioux-parts/sioux-material-removal-tool-parts,,Sioux Material Removal Tool Parts,Material Removal Tool,
+#sioux-nibbler-parts,tool-parts/sioux-parts/sioux-nibbler-parts,,Sioux Nibbler Parts,Nibbler,
+#sioux-nutrunner-parts,tool-parts/sioux-parts/sioux-nutrunner-parts,,Sioux Nutrunner Parts,Nutrunner,
+#sioux-parts,sioux-parts,,Sioux Replacement Parts,,
+#sioux-polisher-parts,tool-parts/sioux-parts/sioux-polisher-parts,,Sioux Polisher Parts,Polisher,
+#sioux-polisher-parts/angle-polisher,tool-parts/sioux-parts/sioux-polisher-parts/sioux-angle-polisher-parts,,Sioux Angle Polisher Parts,Polisher,Angle Polisher
+#sioux-polisher-parts/vertical-polisher,tool-parts/sioux-parts/sioux-polisher-parts/sioux-vertical-polisher-parts,,Sioux Vertical Polisher Parts,Polisher,Vertical Polisher
+#sioux-ratchet-wrench-parts,tool-parts/sioux-parts/sioux-ratchet-wrench-parts,,Sioux Ratchet Wrench Parts,Ratchet Wrench,
+#sioux-rivet-shaver-parts,tool-parts/sioux-parts/sioux-rivet-shaver-parts,,Sioux Rivet Shaver Parts,Rivet Shaver,
+#sioux-rivet-shaver-parts/pistol-rivet-shaver,tool-parts/sioux-parts/sioux-rivet-shaver-parts/sioux-pistol-rivet-shaver-parts,,Sioux Pistol Rivet Shaver Parts,Rivet Shaver,Pistol Rivet Shaver
+#sioux-rivet-shaver-parts/straight-rivet-shaver,tool-parts/sioux-parts/sioux-rivet-shaver-parts/sioux-straight-rivet-shaver-parts,,Sioux Straight Rivet Shaver Parts,Rivet Shaver,Straight Rivet Shaver
+#sioux-router-parts,tool-parts/sioux-parts/sioux-router-parts,,Sioux Router Parts,Router,
+#sioux-router-parts/laminate-trimmer,tool-parts/sioux-parts/sioux-router-parts/sioux-laminate-trimmer-parts,,Sioux Laminate Trimmer Parts,Router,Laminate Trimmer
+#sioux-sander-parts,tool-parts/sioux-parts/sioux-sander-parts,,Sioux Sander Parts,Sander,
+#sioux-sander-parts/angle-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-angle-sander-parts,,Sioux Angle Sander Parts,Sander,Angle Sander
+#sioux-sander-parts/belt-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-belt-sander-parts,,Sioux Belt Sander Parts,Sander,Belt Sander
+#sioux-sander-parts/extended-angle-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-extended-angle-sander-parts,,Sioux Extended Angle Sander Parts,Sander,Extended Angle Sander
+#sioux-sander-parts/geared-orbital-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-geared-orbital-sander-parts,,Sioux Geared Orbital Sander Parts,Sander,Geared Orbital Sander
+#sioux-sander-parts/jitterbug-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-jitterbug-sander-parts,,Sioux Jitterbug Sander Parts,Sander,Jitterbug Sander
+#sioux-sander-parts/pistol-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-pistol-sander-parts,,Sioux Pistol Sander Parts,Sander,Pistol Sander
+#sioux-sander-parts/random-orbital-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-random-orbital-sander-parts,,Sioux Random Orbital Sander Parts,Sander,Random Orbital Sander
+#sioux-sander-parts/right-angle-disc-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-right-angle-disc-sander-parts,,Sioux Right Angle Disc Sander Parts,Sander,Right Angle Disc Sander
+#sioux-sander-parts/vertical-sander,tool-parts/sioux-parts/sioux-sander-parts/sioux-vertical-sander-parts,,Sioux Vertical Sander Parts,Sander,Vertical Sander
+#sioux-saw-parts,tool-parts/sioux-parts/sioux-saw-parts,,Sioux Saw Parts,Saw,
+#sioux-saw-parts/high-speed-air-saw,tool-parts/sioux-parts/sioux-saw-parts/sioux-high-speed-air-saw-parts,,Sioux High-Speed Air Saw Parts,Saw,High-Speed Air Saw
+#sioux-saw-parts/reciprocating-saw,tool-parts/sioux-parts/sioux-saw-parts/sioux-reciprocating-saw-parts,,Sioux Reciprocating Saw Parts,Saw,Reciprocating Saw
+#sioux-saw-parts/trim-saw,tool-parts/sioux-parts/sioux-saw-parts/sioux-trim-saw-parts,,Sioux Trim Saw Parts,Saw,Trim Saw
+#sioux-scaler-parts,tool-parts/sioux-parts/sioux-scaler-parts,,Sioux Scaler Parts,Scaler,
+#sioux-scaler-parts/octagon-shank-scaler,tool-parts/sioux-parts/sioux-scaler-parts/sioux-octagon-shank-scaler-parts,,Sioux Octagon Shank Scaler Parts,Scaler,Octagon Shank Scaler
+#sioux-scaler-parts/pistol-needle-scaler,tool-parts/sioux-parts/sioux-scaler-parts/sioux-pistol-needle-scaler-parts,,Sioux Pistol Needle Scaler Parts,Scaler,Pistol Needle Scaler
+#sioux-scaler-parts/short-needle-scaler,tool-parts/sioux-parts/sioux-scaler-parts/sioux-short-needle-scaler-parts,,Sioux Short Needle Scaler Parts,Scaler,Short Needle Scaler
+#sioux-scaler-parts/square-shank-scaler,tool-parts/sioux-parts/sioux-scaler-parts/sioux-square-shank-scaler-parts,,Sioux Square Shank Scaler Parts,Scaler,Square Shank Scaler
+#sioux-scaler-parts/triple-piston-scaler,tool-parts/sioux-parts/sioux-scaler-parts/sioux-triple-piston-scaler-parts,,Sioux Triple Piston Scaler Parts,Scaler,Triple Piston Scaler
+#sioux-screwdriver-parts,tool-parts/sioux-parts/sioux-screwdriver-parts,,Sioux Screwdriver Parts,Screwdriver,
+#sioux-screwdriver-parts/angle-screwdriver,tool-parts/sioux-parts/sioux-screwdriver-parts/sioux-angle-screwdriver-parts,,Sioux Angle Screwdriver Parts,Screwdriver,Angle Screwdriver
+#sioux-screwdriver-parts/offset-screwdriver,tool-parts/sioux-parts/sioux-screwdriver-parts/sioux-offset-screwdriver-parts,,Sioux Offset Screwdriver Parts,Screwdriver,Offset Screwdriver
+#sioux-screwdriver-parts/offset-torque-control-screwdriver,tool-parts/sioux-parts/sioux-screwdriver-parts/sioux-offset-torque-control-screwdriver-parts,,Sioux Offset Torque Control Screwdriver Parts,Screwdriver,Offset Torque Control Screwdriver
+#sioux-screwdriver-parts/pistol-screwdriver,tool-parts/sioux-parts/sioux-screwdriver-parts/sioux-pistol-screwdriver-parts,,Sioux Pistol Screwdriver Parts,Screwdriver,Pistol Screwdriver
+#sioux-screwdriver-parts/straight-screwdriver,tool-parts/sioux-parts/sioux-screwdriver-parts/sioux-straight-screwdriver-parts,,Sioux Straight Screwdriver Parts,Screwdriver,Straight Screwdriver
+#sioux-screwdriver-parts/straight-torque-control-screwdriver,tool-parts/sioux-parts/sioux-screwdriver-parts/sioux-straight-torque-control-screwdriver-parts,,Sioux Straight Torque Control Screwdriver Parts,Screwdriver,Straight Torque Control Screwdriver
+#sioux-screwdriver-parts/z-handle-screwdriver,tool-parts/sioux-parts/sioux-screwdriver-parts/sioux-z-handle-screwdriver-parts,,Sioux Z-Handle Screwdriver Parts,Screwdriver,Z-Handle Screwdriver
+#sioux-shear-parts,tool-parts/sioux-parts/sioux-shear-parts,,Sioux Shear Parts,Shear,
+#sioux-shear-parts/pistol-shear,tool-parts/sioux-parts/sioux-shear-parts/sioux-pistol-shear-parts,,Sioux Pistol Shear Parts,Shear,Pistol Shear
+#sioux-shear-parts/straight-shear,tool-parts/sioux-parts/sioux-shear-parts/sioux-straight-shear-parts,,Sioux Straight Shear Parts,Shear,Straight Shear
+#sioux-skin-clamp-runner-parts,tool-parts/sioux-parts/sioux-skin-clamp-runner-parts,,Sioux Skin Clamp Runner Parts,Skin Clamp Runner,
+#sioux-tapper-parts,tool-parts/sioux-parts/sioux-tapper-parts,,Sioux Tapper Parts,Tapper,
+#sioux-tapper-parts/pistol-tapper,tool-parts/sioux-parts/sioux-tapper-parts/sioux-pistol-tapper-parts,,Sioux Pistol Tapper Parts,Tapper,Pistol Tapper
+#sioux-tapper-parts/straight-tapper,tool-parts/sioux-parts/sioux-tapper-parts/sioux-straight-tapper-parts,,Sioux Straight Tapper Parts,Tapper,Straight Tapper
