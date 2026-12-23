@@ -2,6 +2,10 @@
 
 Datta, start with **magento/**. Install its contents under `app/code/MM/SiouxDirectory` on staging. Use this revision alone. The older starter ZIP, inline rows, hash routes and sample layout are retired. The shared directory design and search come from 4a35946. The category context, escaped settings and route worksheet carry forward the staging starter.
 
+## Progress tracking
+
+Use [Tracker-Update-Instructions.md](Tracker-Update-Instructions.md) after imports. Start with a dry run. Scheduled reconciliation is optional and requires separate setup. Import approval and release decisions remain manual.
+
 ## Ownership and staging sequence
 
 1. **Datta owns Magento data and routing.** Fill the store-specific category IDs in [category-routes.csv](category-routes.csv) against the [Implementation Master](https://docs.google.com/spreadsheets/d/1O0Rxm4jMHCUAG-zuyCPcpl7Q-6MWpbKg_3fmIj-XuVE/edit#gid=82194003). The 91 proposed routes cover one brand, 21 types and 69 separate subtype pages. Eight subtype combinations share a parent. Verify the brand path and store codes. Reference keys are internal identifiers.
